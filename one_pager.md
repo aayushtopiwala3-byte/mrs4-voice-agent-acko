@@ -1,29 +1,33 @@
 # One-pager: latency, cost, business case
 
-Status at 11:45 IST, 23 Dec 2026. Anything we have not measured says TO MEASURE. Nothing here is filled from a template.
+Status at 11:50 IST, 23 Dec 2026. Anything we have not measured says TO MEASURE.
 
 ## Latency per turn
 
-Source: Bolna Call History, execution log, Latency column. No voice call has been made on this agent yet, so there is nothing to read.
+Source: Bolna execution logs of 2 web calls (runs 8 and 9 in test_log.md), 13 agent turns in total. Small sample; to be extended as more calls are made.
 
-| Hop | Median | Worst | Calls measured |
+| Hop | Median | Worst | Samples |
 |---|---|---|---|
-| LLM first reply | TO MEASURE | TO MEASURE | 0 |
-| TTS first audio | TO MEASURE | TO MEASURE | 0 |
-| LLM request to audio ready | TO MEASURE | TO MEASURE | 0 |
-| Sandbox API reply per tool call | TO MEASURE | TO MEASURE | 0 |
-| Filler line start to API reply | TO MEASURE | TO MEASURE | 0 |
-| Caller stops speaking to agent speaks (by ear or recording) | TO MEASURE | TO MEASURE | 0 |
+| LLM first reply (Gemma 4 26B) | 78 ms | 98 ms | 8 |
+| TTS first audio (ElevenLabs Turbo v2.5) | 95 ms | 188 ms | 14 |
+| Turn without a tool: transcript ready to first audio | 0.25 s | 0.26 s | 5 |
+| Sandbox API reply per tool call | 0.52 s | 0.67 s | 4 |
+| Bolna delay from tool chosen to API call fired | 3.35 s | 3.42 s | 4 |
+| Turn with a tool: filler line starts after | 0.2 s | 0.2 s | 4 |
+| Turn with a tool: transcript ready to the real answer | 4.6 s | 4.6 s | 3 |
 
-The execution log does not include transcriber and endpointing delay, so the last row has to be judged from the recording.
+How to read it: without a tool the agent answers in about a quarter of a second after the transcript is ready. With a tool the caller hears the filler line almost at once and the answer about 4.6 s after speaking. Most of that wait is Bolna's own 3 s delay before it fires the API call, not the API (about 0.5 s) or the model (under 0.1 s).
+
+Not in the log: transcriber and endpointing delay (endpointing is set to 200 ms), so the true gap from the caller's last word is a little longer than these numbers.
 
 ## Cost per call
 
 | Item | Value | Source |
 |---|---|---|
-| Cost per minute of this agent | $0.04 | Shown by Bolna on the agent page for this configuration (voice AI, telephony and platform) |
-| Average call length | TO MEASURE | Call History, after the voice tests |
-| Cost per call | TO MEASURE: minutes x $0.04 | Computed once call length is known |
+| Cost per minute of this agent | $0.04 | Shown by Bolna on the agent page for this configuration |
+| Call length | 68 s and 66 s, average 67 s | The 2 web calls: one status call, one failed-verification call |
+| Cost per call | about $0.045 | 67 s x $0.04 per minute. Computed, not read from a bill |
+| Length and cost of a new-claim call | TO MEASURE | No new-claim call by voice yet; it will be longer |
 | Cost of one human-handled claim call | TO MEASURE | Needs a sourced figure or a clearly marked estimate |
 
 ## Business case
@@ -45,4 +49,4 @@ What happens when the tool is wrong or down: the agent says a fixed failure line
 
 ## Limits we know about
 
-Tested only in text chat so far. Transfer, Hindi speech, read-out speed and call hangup are unproven on voice. Filler lines are English only. Mock API and mock data: not connected to any real insurer system.
+The human transfer does not work on a Bolna web call: the tool returns "unsupported transfer provider freeswitch". It needs a phone call to prove. Hindi speech and a full new-claim call are untested by voice. Filler lines are English only. Mock API and mock data: not connected to any real insurer system.
