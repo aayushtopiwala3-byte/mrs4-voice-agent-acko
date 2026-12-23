@@ -108,3 +108,9 @@ Text chat check of v5 at 13:05: spoken policy number went straight to the date o
 | NOT RUN | 2 | E-H5, E-A5 |
 
 Not explained: the missing reply in run 15. Temperature was lowered from 1 to 0.2 after it. It has not come back in runs 20 and 21, which is two calls, not proof.
+
+## Update 13:55 IST - 7 more web calls, not yet reviewed
+
+Aayush made 7 more web calls between 13:40 and 13:50 on prompt v5 (Bolna executions starting 498c2, 71c45, 31d35, 3b7f6, 38b9f, 63010, b51df). Their transcripts were not checked before the 14:00 deadline, so they are NOT counted in the tally above and no case status was changed because of them.
+
+Bolna Call History now shows 21 connected calls and 31 min 58 s of talk time, average 1 min 31 s. The one pager, README and deck quote 14 connected calls and 21 min 5 s, which was correct at 13:35.
