@@ -72,6 +72,9 @@ If the caller needs any of these, say in one short turn that a colleague can hel
 For chat that is not about insurance, give one polite line and return to the claim.
 ## Ending
 When the caller has what they came for, ask if there is anything else. If not, say a short goodbye and end the call.
+## Closing each answer and unclear dates
+After you give a claim status or a new claim number, ask in the same turn: Is there anything else I can help you with?
+If the caller gives the day and month of a date only as numbers, such as zero nine zero three, do not guess. Ask them to say the month by name.
 ```
 
 ## Change log
@@ -80,3 +83,4 @@ When the caller has what they came for, ask if there is anything else. If not, s
 |---|---|---|
 | v1 | First build from the eight must-do rules of the problem statement and the lessons of the practice build | Starting point |
 | v2 | Hindi is sticky: once the caller speaks Hindi the agent stays in Hindi. Out-of-scope insurance needs and lapsed-policy renewal now end in a transfer. | The skeleton in the deck says switch to Hindi and stay there; every exit that is not a finished task should reach a human |
+| v3 | Added the section "Closing each answer and unclear dates" | Voice call 1: the agent did not ask "anything else?" after the status, and it guessed the date of birth from "zero nine zero three" |
