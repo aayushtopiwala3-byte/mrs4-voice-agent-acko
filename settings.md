@@ -44,3 +44,23 @@ The transcription Context field did not accept text, so it is empty. Tool filler
 | Final call message, Hindi | Empty | The same message in Hindi | Hindi callers hear it in Hindi |
 
 Seen in the execution log: Bolna runs its own language detector on every caller turn and adds a note to the prompt telling the model which language to answer in. That note can override the prompt's "stay in Hindi" rule if the caller goes back to English. Not yet tested.
+
+## Update 13:20 IST - settings as saved in Bolna now
+
+Where this table and anything above disagree, this table is the current one.
+
+| Setting | Value now | Earlier values | Why it changed |
+|---|---|---|---|
+| LLM | Gemma 4 26B via Bolna, 250 tokens | same | not changed |
+| LLM temperature | 0.2 | 1 | Same input should give the same behaviour. One caller turn got no reply at temperature 1 (test_log run 15). |
+| Endpointing | 500 ms | 200 ms, then 900 ms | 200 ms cut callers off in the middle of a policy number. 900 ms made every reply feel slow. |
+| Linear delay | 300 ms | 300 ms, then 600 ms | Back to 300 with the endpointing change. |
+| Words before interrupting | 2 | same | not changed |
+| Still-there message | after 8 s of silence: Sorry, I did not catch that. Please say it again when you are ready. | none | Caller asked for a prompt only after a real silence. |
+| Hang up on silence | 25 s | default | Gives two still-there prompts before hanging up. |
+| Total call timeout | 600 s | default | Cost ceiling per call. |
+| Final call message | Neutral thank-you and goodbye in English and Hindi | A line saying the agent could not continue | The old line also played after a successful transfer. |
+| Hangup using a prompt | On, custom prompt: if unsure, the call is not complete | same | not changed |
+| Languages | English default, Hindi on request or auto detect | same | not changed |
+| Voice | ElevenLabs Turbo v2.5, Tripti, speed 0.9 English and 1 Hindi | same | not changed |
+| Transcriber | Deepgram nova-3 with keywords | same | not changed |
