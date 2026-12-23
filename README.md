@@ -67,3 +67,15 @@ A -. "injury, dispute, 2 failed checks,<br/>tool failure, out of scope" .-> H(["
 | LLM not tuned | Default model with temperature 1. No comparison with other models yet. |
 | No action outside the call | The domain pack has no notify endpoint, so the agent sends no SMS, email or message. |
 | Mock only | Mock API and seed records. No real customer data and no link to a real insurer system. |
+
+## Status at 13:25 IST, 23 Dec 2026 (this section is the current one)
+
+Prompt v5 is live in Bolna and prompt.md is a copy of it. Settings in Bolna match the last table in settings.md.
+
+Tested by voice: 21 executions, 21 min 5 s of talk time. 8 of 15 eval cases seen passing, 5 partly seen, 2 not run (E-H5 and E-A5). Every run is in test_log.md.
+
+Transfer to a human works on a real phone call and was confirmed by the second phone ringing. It cannot work on a Bolna web call, where the platform refuses it.
+
+Any line higher up in this README that says voice is untested, or that temperature is 1, is out of date.
+
+Known gaps: one caller turn got no reply in run 15 and the cause is not found. E-A5 (tool failure) was never forced. The mid-call delay before Bolna fires an API call, about 3.3 s, is covered by a filler line and not removed.
