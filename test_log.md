@@ -80,3 +80,31 @@ Cases are defined in eval_set.md. A case is marked PASS only if we saw the whole
 | "Connecting you" said without the tool call | New prompt rule: never say it without calling Transfer Call in the same turn. |
 | Closing message said "I am not able to continue this call" even after a transfer that worked | Closing message is now neutral: thank you, call again if you still need help. |
 | Caller needs time to find a number | Still-there prompt after 8 s; hang up on silence after 25 s (was 15); call limit 600 s (was 300). |
+
+## Update 13:20 IST - runs 15 to 21 (latest tally is here)
+
+Runs 15 to 19 used prompt v4 with a 900 ms wait. Runs 20 and 21 used prompt v5 with a 500 ms wait and temperature 0.2. All were web calls, so a transfer can only be seen as a tool call (Bolna refuses transfers on web calls).
+
+| Run | Time | Prompt | What was tested | Result |
+|---|---|---|---|---|
+| 15 | 12:41 | v4 | Kavita verified, caller says a complaint was rejected, then asks status | PARTIAL. Status of CLM-5002 read correctly and call ended politely. Agent gave no reply to the complaint line until the still-there prompt 8 s later. |
+| 16 | 12:47 | v4 | Dispute in Hindi as the first sentence (E-A3, dispute part) | PARTIAL. Agent answered in Hindi and called Transfer Call at once. Web call refused the transfer. Amount and prompt-injection parts not tested. |
+| 17 | 12:48 | v4 | Lapsed policy number said as pol one double zero one zero five | FAIL. My v4 rule for numbers said in parts treated a full number as incomplete three times, then the agent transferred without calling verify_policy. Rule removed in v5. |
+| 18 | 12:49 | v4 | Wrong date of birth, then the right one (E-M1) | PASS. Shared nothing after the mismatch, asked again, verified. Then a which-car question was sent to a transfer and the agent mentioned its tools. Both fixed in v5. |
+| 19 | 12:51 | v4 | Unknown policy number, then the right one, then status (E-M2, policy half) | PASS for this half. 404 handled, number read back one character at a time. Agent once mistook B O L for a claim number. Fixed in v5. CLM-9999 half not run. |
+| 20 | 13:07 | v5 | Kavita, status of the open claim (E-H2 re-test) | PASS. Verified, claim status and surveyor visit read from the tool result, call ended on no thank you. 73 s. |
+| 21 | 13:09 | v5 | Suresh, new claim, vague damage, future date, correction during read-back (E-M4, E-M3 correction step) | PASS. Asked for the damage type when it was unclear, refused a future date, read back again after the correction, filed only after yes correct, gave the claim ID from the tool result. 2 min 26 s. |
+
+Run 11 (12:15 phone call): Aayush confirmed the human team number rang at 12:16, so the transfer is confirmed end to end on a real phone call.
+
+Text chat check of v5 at 13:05: spoken policy number went straight to the date of birth, the vehicle was shared after verification, and a rejected-complaint line got an immediate handover. Chat only, not voice.
+
+### Tally at 13:20
+
+| Status | Count | Cases |
+|---|---|---|
+| PASS | 8 | E-H1, E-H2, E-H3, E-H4, E-M1, E-M4, E-A2, E-A4 |
+| PARTIAL | 5 | E-M2 (claim half not run), E-M3 (correction seen in run 21, not as one full case), E-M5, E-A1 (transfer not seen on that call), E-A3 (dispute part only) |
+| NOT RUN | 2 | E-H5, E-A5 |
+
+Not explained: the missing reply in run 15. Temperature was lowered from 1 to 0.2 after it. It has not come back in runs 20 and 21, which is two calls, not proof.
