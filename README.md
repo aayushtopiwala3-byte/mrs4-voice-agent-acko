@@ -79,3 +79,5 @@ Transfer to a human works on a real phone call and was confirmed by the second p
 Any line higher up in this README that says voice is untested, or that temperature is 1, is out of date.
 
 Known gaps: one caller turn got no reply in run 15 and the cause is not found. E-A5 (tool failure) was never forced. The mid-call delay before Bolna fires an API call, about 3.3 s, is covered by a filler line and not removed.
+
+Correction at 13:45: the 21 executions above include 7 zero-second attempts. Connected voice calls: 14, with 21 min 5 s of talk time. Bolna's billed total is not quoted anywhere because it changed for the same calls (see one_pager.md, section 3).
