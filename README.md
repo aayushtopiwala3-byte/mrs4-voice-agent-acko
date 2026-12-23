@@ -81,3 +81,7 @@ Any line higher up in this README that says voice is untested, or that temperatu
 Known gaps: one caller turn got no reply in run 15 and the cause is not found. E-A5 (tool failure) was never forced. The mid-call delay before Bolna fires an API call, about 3.3 s, is covered by a filler line and not removed.
 
 Correction at 13:45: the 21 executions above include 7 zero-second attempts. Connected voice calls: 14, with 21 min 5 s of talk time. Bolna's billed total is not quoted anywhere because it changed for the same calls (see one_pager.md, section 3).
+
+## Final status at 14:20 IST (this replaces the counts above)
+
+21 connected voice calls, 31 min 58 s of talk time, plus 7 text-chat runs. Eval set of 15 cases: 12 pass, 2 partial (E-M5, E-A1), 1 not run (E-A5). Every run and its evidence is in test_log.md, and the measured numbers are in one_pager.md.
