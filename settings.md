@@ -36,3 +36,11 @@ You decide if a phone call on a motor insurance claim line is complete. The call
 ## Not configured
 
 The transcription Context field did not accept text, so it is empty. Tool filler lines (pre_call_message) are English only; only the Transfer Call message has a Hindi version.
+## Changes after the first voice calls (11:50 IST)
+
+| Setting | Old | New | Why |
+|---|---|---|---|
+| Final call message, English | "The call will now disconnect. Goodbye!" | "I am sorry, I am not able to continue this call. Please call the claim line again to speak to a colleague. Goodbye." | On a web call the transfer tool fails and the caller heard only silence, then the default line. This tells them what to do. The row in the table above is the old value. |
+| Final call message, Hindi | Empty | The same message in Hindi | Hindi callers hear it in Hindi |
+
+Seen in the execution log: Bolna runs its own language detector on every caller turn and adds a note to the prompt telling the model which language to answer in. That note can override the prompt's "stay in Hindi" rule if the caller goes back to English. Not yet tested.
